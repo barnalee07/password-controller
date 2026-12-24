@@ -1,0 +1,8 @@
+### Test POST API - Set Password
+POST http://localhost:8080/set-password
+Content-Type: text/plain
+
+MyPassword123
+
+### Test GET API - Get Password
+GET http://localhost:8080/get-password
