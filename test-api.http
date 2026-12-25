@@ -6,3 +6,19 @@ MyPassword123
 
 ### Test GET API - Get Password
 GET http://localhost:8080/get-password
+
+### Test 3: Overwrite Password with Special Characters
+POST http://localhost:8080/set-password
+Content-Type: text/plain
+
+NewP@ssw0rd!#2026
+
+### Test 4: Verify Updated Password Was Saved
+GET http://localhost:8080/get-password
+
+### Test 5: Empty Request Body (Edge Case - Expect 400 Bad Request)
+POST http://localhost:8080/set-password
+Content-Type: text/plain
+
+### Test 6: Non-Existent Endpoint (Expect 404 Not Found)
+GET http://localhost:8080/invalid-endpoint
