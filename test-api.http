@@ -1,30 +1,48 @@
 
-### 1. Add a new user
-POST http://localhost:8080/set-password
-Content-Type: application/json
-
-{
-    "username": "alice",
-    "password": "Test123"
-}
-
-### 2. Add another user
+### 1. Register Student 1
 POST http://localhost:8080/set-password
 Content-Type: application/json
 
 {
     "username": "ram",
-    "password": "Ram123"
+    "password": "ram@123"
 }
 
-### 3. Update existing user's password
+### 2. Register Student 2
 POST http://localhost:8080/set-password
 Content-Type: application/json
 
 {
     "username": "alice",
-    "password": "NewPassword123"
+    "password": "alice_993"
 }
 
-### 4. Retrieve password
-GET http://localhost:8080/get-password/alice
+### 3. Login with correct credentials
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "username": "ram",
+    "password": "ram@123"
+}
+
+### 4. Login with incorrect password
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "username": "ram",
+    "password": "ram123"
+}
+
+### 5. Login with incorrect username
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "username": "unknown",
+    "password": "test_123"
+}
+
+### 6. Retrieve password
+GET http://localhost:8080/get-password/ram
