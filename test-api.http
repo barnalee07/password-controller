@@ -1,48 +1,33 @@
 
-### 1. Register Student 1
+### 1. Store Password
 POST http://localhost:8080/set-password
 Content-Type: application/json
 
 {
     "username": "ram",
-    "password": "ram@123"
+    "password": "12345"
 }
 
-### 2. Register Student 2
-POST http://localhost:8080/set-password
-Content-Type: application/json
-
-{
-    "username": "alice",
-    "password": "alice_993"
-}
-
-### 3. Login with correct credentials
-POST http://localhost:8080/login
-Content-Type: application/json
-
-{
-    "username": "ram",
-    "password": "ram@123"
-}
-
-### 4. Login with incorrect password
-POST http://localhost:8080/login
-Content-Type: application/json
-
-{
-    "username": "ram",
-    "password": "ram123"
-}
-
-### 5. Login with incorrect username
-POST http://localhost:8080/login
-Content-Type: application/json
-
-{
-    "username": "unknown",
-    "password": "test_123"
-}
-
-### 6. Retrieve password
+### 2. Get Password
 GET http://localhost:8080/get-password/ram
+
+### 3. Verify Password
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+    "username": "ram",
+    "password": "12345"
+}
+
+### 4. Reset Password
+PUT http://localhost:8080/reset-password
+Content-Type: application/json
+
+{
+    "username": "ram",
+    "password": "67890"
+}
+
+### 5. Delete Password
+DELETE http://localhost:8080/delete-password/ram
