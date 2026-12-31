@@ -31,15 +31,18 @@ public class PasswordController {
     
     // Store password
     @PostMapping("/set-password")
-    public String setPassword(@RequestBody PasswordRequest request) {
+    public ResponseEntity<String> setPassword(@RequestBody PasswordRequest request) {
 
         log.info("Received request to store password for: {}",
                 request.getUsername());
-
-        return passwordService.setPassword(
-                request.getUsername(),
-                request.getPassword()
-        );
+        
+        String response = passwordService.setPassword(request.getUsername(),request.getPassword());
+        if(response.equals("Password stored successfully"))
+        {
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        }
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+        
     }
 
     // Verify password
